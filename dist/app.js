@@ -26,6 +26,7 @@ const link = (id, label, glyph) => `<a href="${id}.html"${page === id ? ' aria-c
 function chrome(content) {
   return `
     <aside class="sidebar" id="sidebar">
+      <button class="icon-button sidebar-menu" type="button" aria-label="Fechar menu de navegação">${icon('menu')}</button>
       <a class="brand" href="index.html">
         <img src="assets/requiem.svg" width="42" height="42" alt="">
         <span><strong>REQUIEM<span class="brand-period">.</span></strong><small>ARQUIVO DE FÍSICA</small></span>
@@ -173,14 +174,18 @@ font.addEventListener('click', () => {
 
 const menu = document.querySelector('.mobile-menu');
 const sidebar = document.querySelector('#sidebar');
+const closeMenu = sidebar.querySelector('.sidebar-menu');
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   sidebar.classList.toggle('is-open', open);
 }
 menu.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') === 'false';
-  toggleMenu(open);
-  if (open) sidebar.querySelector('nav a').focus();
+  toggleMenu(true);
+  closeMenu.focus();
+});
+closeMenu.addEventListener('click', () => {
+  toggleMenu(false);
+  menu.focus();
 });
 document.addEventListener('click', event => {
   if (!sidebar.contains(event.target) && !menu.contains(event.target)) toggleMenu(false);

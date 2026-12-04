@@ -88,7 +88,7 @@ function home() {
     <section class="collection" id="cientistas" aria-labelledby="collection-title">
       <div class="section-heading">
         <div><p class="eyebrow"><span></span> ACERVO</p><h2 id="collection-title" tabindex="-1">Explore os cientistas</h2></div>
-        <span class="section-meta">4 PERFIS</span>
+        <span class="section-meta">${physicists.length} PERFIS</span>
       </div>
       <div class="scientists">${physicists.map(person => `
         <article class="scientist-card">
@@ -327,7 +327,7 @@ if (page === 'index') {
         <div class="slide-visual"><img src="assets/hero.webp" alt=""></div>
         <div class="hero-copy"><p class="eyebrow"><span></span> ARQUIVO INTERATIVO</p>
           <h2>A física por trás<br> do <em>universo.</em></h2>
-          <p class="hero-description">Quatro cientistas e as ideias que mudaram a forma como entendemos o mundo.</p>
+          <p class="hero-description">Os cientistas e as ideias que mudaram a forma como entendemos o mundo.</p>
           <a class="primary-button" href="#cientistas">${icon('book')} Explorar o acervo</a>
         </div>
       </div>`;

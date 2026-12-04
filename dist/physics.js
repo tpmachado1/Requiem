@@ -70,5 +70,41 @@ const physicists = [
     example: ['Como uma antena transmite um sinal?', 'Uma corrente oscilante na antena produz campos elétricos e magnéticos variáveis. Parte dessa energia se propaga como uma onda eletromagnética, que pode induzir uma corrente em outra antena.'],
     reference: ['Royal Society · A Dynamical Theory of the Electromagnetic Field', 'https://doi.org/10.1098/rstl.1865.0008'],
     credit: ['Retrato histórico · Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:James_Clerk_Maxwell_big.jpg']
+  },
+  {
+    id: 'tesla', name: 'Nikola Tesla', short: 'Tesla', years: '1856–1943',
+    field: 'Corrente alternada', tag: 'Eletricidade', symbol: 'ω', icon: 'wave',
+    pitch: 'Campos magnéticos girantes, motores e correntes de alta frequência.',
+    intro: 'Tesla foi um inventor e engenheiro que desenvolveu motores de indução e sistemas polifásicos de corrente alternada. Em 1888, obteve patentes para motores que usavam correntes defasadas para produzir um campo magnético girante.',
+    topics: [
+      ['Corrente alternada polifásica', 'Correntes alternadas com fases diferentes alimentam bobinas em posições distintas. Juntas, elas podem criar um campo magnético que gira.'],
+      ['Motor de indução', 'O campo que gira no estator induz correntes no rotor. A interação entre essas correntes e o campo produz o torque que faz o rotor girar.'],
+      ['Bobina de Tesla', 'Dois circuitos acoplados podem operar em ressonância para produzir tensões elevadas e oscilações de alta frequência.']
+    ],
+    equations: [
+      ['Velocidade síncrona', 'n<sub>s</sub> = 120 f/P', 'O campo magnético gira a nₛ rotações por minuto quando a alimentação tem frequência f em hertz e o motor tem P polos. Em operação como motor de indução, o rotor gira abaixo dessa velocidade.'],
+      ['Ressonância de um circuito LC', 'f₀ = 1/(2π√(LC))', 'No modelo ideal de um circuito com indutância L e capacitância C, f₀ é a frequência natural de oscilação. A relação ajuda a entender a sintonia dos circuitos de uma bobina de Tesla.']
+    ],
+    example: ['Um motor de quatro polos', 'Ligado a uma rede de 60 Hz, um motor de quatro polos cria um campo magnético que gira a 1.800 rotações por minuto. O rotor gira um pouco mais devagar enquanto entrega torque.'],
+    reference: ['Patente US381968A · Electro-magnetic motor', 'https://patents.google.com/patent/US381968A/en'],
+    credit: ['Napoleon Sarony · Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg']
+  },
+  {
+    id: 'faraday', name: 'Michael Faraday', short: 'Faraday', years: '1791–1867',
+    field: 'Indução eletromagnética', tag: 'Indução', symbol: 'Φ', icon: 'bolt',
+    pitch: 'Da mudança no fluxo magnético à geração de eletricidade.',
+    intro: 'Faraday demonstrou a indução eletromagnética em 1831. Seus experimentos mostraram que uma mudança no fluxo magnético através de um circuito pode produzir uma tensão, princípio usado em geradores e transformadores.',
+    topics: [
+      ['Indução eletromagnética', 'Ao mudar a corrente em uma bobina, Faraday observou uma resposta momentânea em outra bobina ligada ao mesmo núcleo de ferro.'],
+      ['Leis da eletrólise', 'Faraday relacionou a quantidade de matéria transformada em um eletrodo à carga elétrica que atravessa a solução.'],
+      ['Efeito Faraday', 'Em certos materiais transparentes, um campo magnético na direção de propagação da luz pode girar seu plano de polarização.']
+    ],
+    equations: [
+      ['Lei de Faraday–Lenz', 'ℰ = −N dΦ<sub>B</sub>/dt', 'ℰ é a força eletromotriz induzida, N é o número de espiras e Φᵦ é o fluxo magnético por espira, quando todas têm o mesmo fluxo. O sinal negativo indica que o efeito da corrente induzida se opõe à variação do fluxo.'],
+      ['Massa depositada na eletrólise', 'm = MQ/(zF)', 'm é a massa depositada, M é a massa molar, Q é a carga que atravessa o circuito, z é o número de elétrons transferidos por íon e F é a constante de Faraday. A expressão assume que toda a carga contribui para a reação considerada.']
+    ],
+    example: ['Como um gerador produz tensão?', 'Ao girar uma bobina em um campo magnético, muda-se o ângulo entre ela e o campo. O fluxo magnético varia e induz uma tensão alternada na bobina.'],
+    reference: ['Royal Institution · Anel de indução de Faraday', 'https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus'],
+    credit: ['Thomas Phillips · Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Faraday.jpg']
   }
 ];

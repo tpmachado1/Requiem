@@ -103,7 +103,8 @@ kbd { font: .78rem var(--mono); padding: .12rem .35rem; border: 1px solid var(--
 .primary-button:disabled { cursor: progress; opacity: .7; }
 .carousel-controls { position: absolute; z-index: 1; inset: auto clamp(.7rem, 2.2vw, 1.55rem) .75rem; display: flex; justify-content: space-between; align-items: center; gap: .35rem; }
 .dots, .carousel-buttons { display: flex; align-items: center; }
-.carousel-buttons { gap: .45rem; }
+.dots { flex-wrap: wrap; }
+.carousel-buttons { gap: .45rem; flex: none; }
 .dot { display: grid; place-items: center; width: 1.65rem; min-height: 1.65rem; border: 0; padding: 0; background: transparent; }
 .dot span { background: var(--muted); width: .4rem; height: .4rem; border-radius: 1rem; transition: width 180ms ease; }
 .dot[aria-pressed="true"] span { background: var(--accent); width: 1rem; }
@@ -112,7 +113,7 @@ kbd { font: .78rem var(--mono); padding: .12rem .35rem; border: 1px solid var(--
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.15rem; }
 .section-heading h2 { font-size: 2rem; margin-top: .35rem; }
 .section-meta { color: var(--muted); padding-bottom: .15rem; }
-.scientists { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.scientists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .scientist-card { border: 1px solid var(--line); border-radius: .65rem; background: var(--panel); transition: translate 180ms ease, border-color 180ms ease; }
 .scientist-card:hover, .scientist-card:focus-within { translate: 0 -.2rem; border-color: var(--accent); }
 .scientist-card a { display: flex; flex-direction: column; height: 100%; text-decoration: none; border-radius: inherit; }

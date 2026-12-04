@@ -15,3 +15,5 @@ Abra [http://localhost:8000](http://localhost:8000). A pasta `dist` também pode
 A página de acesso cria perfis no armazenamento do navegador, deriva as senhas com PBKDF2 e usa um código de recuperação exibido no cadastro. Cada redefinição gera um novo código. Os perfis são locais, independentes da autenticação da hospedagem, e o acervo é acessível sem um perfil do Requiem.
 
 Os créditos dos retratos e referências estão ao final dos perfis dos cientistas.
+
+Feito com a ajuda do ChatGPT e Codex.

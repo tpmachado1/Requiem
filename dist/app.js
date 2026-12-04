@@ -42,7 +42,7 @@ function chrome(content) {
     <div class="workspace">
       <header class="topbar">
         <div class="location">
-          <button class="icon-button mobile-menu" type="button" aria-label="Menu de navegação" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button>
+          <button class="icon-button mobile-menu" type="button" aria-label="Abrir menu de navegação" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button>
           <span class="crumb-root">Arquivo <span aria-hidden="true">/</span></span><span>${title}</span>
         </div>
         <div class="toolbar">
@@ -170,11 +170,24 @@ font.addEventListener('click', () => {
   root.dataset.large = String(root.dataset.large !== 'true');
   preferences.write('large', root.dataset.large);
   reflectPreferences();
+  syncMenuLayout();
 });
 
 const menu = document.querySelector('.mobile-menu');
 const sidebar = document.querySelector('#sidebar');
 const closeMenu = sidebar.querySelector('.sidebar-menu');
+const compactWidth = matchMedia('(max-width: 56rem)');
+const largeTextWidth = matchMedia('(max-width: 82rem)');
+let overlayMenu;
+function syncMenuLayout() {
+  const overlay = compactWidth.matches || (root.dataset.large === 'true' && largeTextWidth.matches);
+  if (overlay === overlayMenu) return;
+  overlayMenu = overlay;
+  toggleMenu(!overlay);
+}
+compactWidth.addEventListener('change', syncMenuLayout);
+largeTextWidth.addEventListener('change', syncMenuLayout);
+syncMenuLayout();
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   sidebar.classList.toggle('is-open', open);
@@ -188,10 +201,10 @@ closeMenu.addEventListener('click', () => {
   menu.focus();
 });
 document.addEventListener('click', event => {
-  if (!sidebar.contains(event.target) && !menu.contains(event.target)) toggleMenu(false);
+  if (overlayMenu && !sidebar.contains(event.target) && !menu.contains(event.target)) toggleMenu(false);
 });
 sidebar.addEventListener('focusout', event => {
-  if (!sidebar.contains(event.relatedTarget) && event.relatedTarget !== menu) toggleMenu(false);
+  if (overlayMenu && !sidebar.contains(event.relatedTarget) && event.relatedTarget !== menu) toggleMenu(false);
 });
 
 const search = document.querySelector('#search-dialog');
@@ -213,7 +226,7 @@ function updateResults() {
   if (results.length === 0) searchResults.innerHTML = '<li class="empty-result">Nenhum perfil encontrado.</li>';
 }
 function openSearch() {
-  toggleMenu(false);
+  if (overlayMenu) toggleMenu(false);
   searchInput.value = '';
   updateResults();
   search.showModal();

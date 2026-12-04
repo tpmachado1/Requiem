@@ -272,7 +272,7 @@ input::placeholder { color: var(--muted); }
 [data-contrast="true"] :focus-visible { outline-width: 3px; }
 [data-contrast="true"] .card-category { color: #ffcd78; background: #20160f; }
 [data-contrast="true"] .card-symbol,
-[data-contrast="true"] .profile-art span { color: #ffcd78; background: #20160f; padding-inline: .25em; border-radius: .2em; }
+[data-contrast="true"] .profile-art span { color: #ffcd78; }
 [data-contrast="true"] .brand img,
 [data-contrast="true"] .slide-visual img,
 [data-contrast="true"] .access-art { filter: sepia(1); }

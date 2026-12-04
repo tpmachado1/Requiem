@@ -29,7 +29,7 @@ function chrome(content) {
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="index.html">
         <img src="assets/requiem.svg" width="42" height="42" alt="">
-        <span><strong>REQUIEM<span class="brand-period">.</span></strong><small>ARQUIVO DE FÍSICA</small></span>
+        <span><strong>REQUIEM</strong><small>ARQUIVO DE FÍSICA</small></span>
       </a>
       <nav aria-label="Navegação principal">
         <p class="nav-label">EXPLORAR</p>

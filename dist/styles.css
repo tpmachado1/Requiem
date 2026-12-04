@@ -56,7 +56,6 @@ p { overflow-wrap: anywhere; }
 .brand { display: flex; gap: .7rem; align-items: center; align-self: flex-start; padding-inline: .5rem; text-decoration: none; }
 .brand img { width: 2.625rem; height: 2.625rem; }
 .brand strong { display: block; font-size: 1.45rem; letter-spacing: .09em; line-height: 1.1; }
-.brand-period { color: var(--accent); }
 .brand small, .nav-label, .eyebrow, .years, .section-meta, .footer { font-family: var(--mono); font-size: .78rem; letter-spacing: .075em; }
 .brand small { display: block; color: var(--muted); margin-top: .2rem; font-size: .72rem; white-space: nowrap; }
 .nav-label { color: var(--muted); margin: 0 0 .65rem .75rem; }

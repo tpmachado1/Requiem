@@ -2,18 +2,18 @@
 A test project about interface design, UI/UX and web development, focused on front-end.
 Inspired by Mahouka.
 
-Acervo interativo de física em HTML, CSS e JavaScript, sem dependências de execução.
+An interactive physics archive built with HTML, CSS, and JavaScript, with no runtime dependencies.
 
-Para experimentar todos os fluxos localmente, execute na raiz do repositório:
+To try all features locally, run the following command from the repository root.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Abra [http://localhost:8000](http://localhost:8000). A pasta `dist` também pode ser publicada em hospedagem estática com HTTPS.
+Open [http://localhost:8000](http://localhost:8000). You can also deploy the `dist` directory to a static host with HTTPS.
 
-A página de acesso cria perfis no armazenamento do navegador, deriva as senhas com PBKDF2 e usa um código de recuperação exibido no cadastro. Cada redefinição gera um novo código. Os perfis são locais, independentes da autenticação da hospedagem, e o acervo é acessível sem um perfil do Requiem.
+The sign-in page stores profiles in the browser, hashes passwords with PBKDF2, and displays a recovery code at registration. Each password reset generates a new code. Profiles are local to the browser and independent of the host's authentication. Visitors can browse the archive without a Requiem profile.
 
-Os créditos dos retratos e referências estão ao final dos perfis dos cientistas.
+Portrait credits and references appear at the end of each scientist's profile.
 
-Feito com a ajuda do ChatGPT e Codex.
+Made with help from ChatGPT and Codex.

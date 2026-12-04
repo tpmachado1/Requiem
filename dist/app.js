@@ -126,10 +126,12 @@ function principles() {
         <p>Explore os conceitos do acervo e abra cada cartão para ler a explicação no perfil do cientista.</p>
       </header>
       <div class="principles-grid">
-        ${physicists.flatMap(person => person.topics.map(([name, text], i) => `
+        ${physicists.flatMap(person => person.topics.map(([name, text, formula, meaning], i) => `
           <article class="info-card principle-card">
             <h2><a href="${person.id}.html#conceito-${i + 1}">${name}</a></h2>
             <p>${text}</p>
+            <p class="formula">${formula}</p>
+            <p class="principle-equation-note">${meaning}</p>
             <p class="principle-author">${person.name}</p>
           </article>`)).join('')}
       </div>
@@ -254,8 +256,9 @@ const searchIndex = physicists.map(person => ({
 }));
 const tabs = [...search.querySelectorAll('[role="tab"]')];
 const topicsIndex = physicists.flatMap(person => [
-  ...person.topics.map(([name, text], i) => ({
-    person, name, target: `#conceito-${i + 1}`, text: searchable(`${person.name} ${name} ${text}`)
+  ...person.topics.map(([name, text, formula, meaning], i) => ({
+    person, name, target: `#conceito-${i + 1}`,
+    text: searchable(`${person.name} ${name} ${text} ${formula.replace(/<[^>]+>/g, '')} ${meaning}`)
   })),
   ...person.equations.map(([name, formula, text], i) => ({
     person, name, target: `#equacao-${i + 1}`,

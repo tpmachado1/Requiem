@@ -5,9 +5,9 @@ const physicists = [
     pitch: 'Das trajetórias possíveis às interações entre luz e matéria.',
     intro: 'Feynman reformulou a mecânica quântica como uma soma de possibilidades. Seu trabalho em eletrodinâmica quântica rendeu o Nobel de Física de 1965, dividido com Julian Schwinger e Sin-Itiro Tomonaga.',
     topics: [
-      ['Integrais de caminho', 'Cada trajetória possível contribui com uma amplitude complexa. Essas amplitudes se somam e podem se reforçar ou se cancelar.'],
-      ['Diagramas de Feynman', 'Linhas e vértices organizam os termos de um cálculo de interação entre partículas. Na eletrodinâmica quântica, eles ajudam a representar interações entre elétrons e fótons.'],
-      ['Eletrodinâmica quântica', 'A teoria descreve como a luz interage com partículas carregadas e permite calcular efeitos como o deslocamento de Lamb no hidrogênio.']
+      ['Integrais de caminho', 'Cada trajetória possível contribui com uma amplitude complexa. Essas amplitudes se somam e podem se reforçar ou se cancelar.', 'K(b, a) = ∫ e<sup>iS[x]/ℏ</sup> 𝒟x', 'K é a amplitude de propagação de a até b. S[x] é a ação de cada caminho e ℏ é a constante de Planck reduzida.'],
+      ['Diagramas de Feynman', 'Linhas e vértices organizam os termos de um cálculo de interação entre partículas. Na eletrodinâmica quântica, eles ajudam a representar interações entre elétrons e fótons.', '𝓜 = ∑<sub>d</sub> 𝓜<sub>d</sub>', 'Em uma ordem fixa da teoria de perturbações, a amplitude 𝓜 é a soma das contribuições dos diagramas d que representam o processo.'],
+      ['Eletrodinâmica quântica', 'A teoria descreve como a luz interage com partículas carregadas e permite calcular efeitos como o deslocamento de Lamb no hidrogênio.', 'α = e²/(4πε₀ℏc)', 'A constante adimensional α mede a intensidade da interação eletromagnética. No SI, e é a carga elementar, ε₀ é a permissividade do vácuo e c é a velocidade da luz.']
     ],
     equations: [
       ['Amplitude de propagação', 'K(b, a) = ∫ e<sup>iS[x]/ℏ</sup> 𝒟x', 'K é a amplitude de ir de a a b. S é a ação de cada trajetória x(t), ℏ é a constante de Planck reduzida e 𝒟x indica a soma sobre os caminhos.']
@@ -22,9 +22,9 @@ const physicists = [
     pitch: 'O espalhamento da luz e a física por trás do céu azul.',
     intro: 'John William Strutt, o terceiro Barão Rayleigh, estudou a propagação de ondas e explicou por que a atmosfera espalha mais luz azul do que vermelha. Recebeu o Nobel de Física em 1904 por estudos da densidade dos gases e pela descoberta do argônio, isolado com William Ramsay.',
     topics: [
-      ['Espalhamento da luz', 'Moléculas do ar, muito menores que os comprimentos de onda da luz visível, espalham com maior intensidade os comprimentos de onda mais curtos.'],
-      ['Ondas de Rayleigh', 'Ondas mecânicas se propagam perto da superfície de um sólido. Em um terremoto, essas ondas podem mover o solo em trajetórias elípticas.'],
-      ['Descoberta do argônio', 'Diferenças entre as densidades de amostras de nitrogênio levaram Rayleigh e Ramsay a identificar um gás até então desconhecido no ar.']
+      ['Espalhamento da luz', 'Moléculas do ar, muito menores que os comprimentos de onda da luz visível, espalham com maior intensidade os comprimentos de onda mais curtos.', 'I ∝ λ<sup>−4</sup>', 'Para partículas muito menores que o comprimento de onda λ, a intensidade espalhada I cai com a quarta potência de λ, com os demais fatores fixos.'],
+      ['Ondas de Rayleigh', 'Ondas mecânicas se propagam perto da superfície de um sólido. Em um terremoto, essas ondas podem mover o solo em trajetórias elípticas.', 'v<sub>R</sub> = fλ<sub>R</sub>', 'A velocidade de fase vᵣ da onda superficial é o produto da frequência f pelo comprimento de onda λᵣ. Trata-se da relação cinemática de uma onda periódica.'],
+      ['Descoberta do argônio', 'Diferenças entre as densidades de amostras de nitrogênio levaram Rayleigh e Ramsay a identificar um gás até então desconhecido no ar.', 'ρ = PM/(RT)', 'Para um gás ideal, a densidade ρ depende da massa molar M à mesma pressão P e temperatura absoluta T. R é a constante dos gases. Essa relação ajuda a interpretar as diferenças de densidade.']
     ],
     equations: [
       ['Espalhamento de Rayleigh', 'I ∝ 1/λ<sup>4</sup>', 'I é a intensidade espalhada, e λ é o comprimento de onda. A relação vale no regime em que os espalhadores são muito menores que λ, com os demais fatores fixos.'],
@@ -40,9 +40,9 @@ const physicists = [
     pitch: 'As mesmas leis explicam a queda de um corpo e a órbita da Lua.',
     intro: 'Newton reuniu três leis do movimento e a lei da gravitação universal nos Principia, publicados em 1687. A mesma teoria passou a explicar fenômenos na Terra e no céu.',
     topics: [
-      ['Três leis do movimento', 'Um corpo mantém seu movimento na ausência de força resultante. Uma força resultante muda seu momento. Forças de ação e reação atuam em corpos diferentes e têm sentidos opostos.'],
-      ['Gravitação universal', 'Dois corpos com massa se atraem. Para massas pontuais, a força é proporcional ao produto das massas e cai com o quadrado da distância entre elas.'],
-      ['Óptica e prismas', 'Newton usou prismas para separar a luz branca em cores e mostrar que a luz colorida já selecionada mantém sua cor ao atravessar outro prisma.']
+      ['Três leis do movimento', 'Um corpo mantém seu movimento na ausência de força resultante. Uma força resultante muda seu momento. Forças de ação e reação atuam em corpos diferentes e têm sentidos opostos.', '∑F⃗ = dp⃗/dt', 'A força resultante é a taxa de variação do momento linear p⃗. Para massa constante, a expressão se reduz a ∑F⃗ = m a⃗.'],
+      ['Gravitação universal', 'Dois corpos com massa se atraem. Para massas pontuais, a força é proporcional ao produto das massas e cai com o quadrado da distância entre elas.', 'F = Gm₁m₂/r²', 'A força F entre duas massas pontuais m₁ e m₂ decai com o quadrado da separação r. G é a constante gravitacional.'],
+      ['Óptica e prismas', 'Newton usou prismas para separar a luz branca em cores e mostrar que a luz colorida já selecionada mantém sua cor ao atravessar outro prisma.', 'n₁(λ) sen θ₁ = n₂(λ) sen θ₂', 'Na lei de Snell, θ₁ e θ₂ são os ângulos medidos em relação à normal. Como o índice de refração n varia com o comprimento de onda λ no vácuo, as cores sofrem desvios diferentes.']
     ],
     equations: [
       ['Segunda lei de Newton', 'ΣF⃗ = m a⃗', 'Para massa constante, a força resultante ΣF⃗ é o produto da massa m pela aceleração a⃗. A aceleração aponta na direção da força resultante.'],
@@ -58,9 +58,9 @@ const physicists = [
     pitch: 'Eletricidade, magnetismo e luz em uma única teoria.',
     intro: 'Maxwell reuniu as leis da eletricidade e do magnetismo. A teoria previu ondas eletromagnéticas com velocidade compatível com a da luz, estabelecendo a ligação entre a óptica e o eletromagnetismo.',
     topics: [
-      ['Campos elétricos e magnéticos', 'As equações relacionam os campos a cargas e correntes e mostram como variações desses campos se conectam.'],
-      ['Luz como onda', 'No vácuo, os campos elétrico e magnético podem se propagar como uma onda. A luz visível e as ondas de rádio são exemplos.'],
-      ['Teoria cinética dos gases', 'A distribuição de Maxwell descreve como as velocidades das partículas de um gás ideal em equilíbrio variam com a massa e a temperatura.']
+      ['Campos elétricos e magnéticos', 'As equações relacionam os campos a cargas e correntes e mostram como variações desses campos se conectam.', '∇ · E⃗ = ρ/ε₀', 'A lei de Gauss relaciona a divergência do campo elétrico E⃗ à densidade de carga ρ. ε₀ é a permissividade do vácuo.'],
+      ['Luz como onda', 'No vácuo, os campos elétrico e magnético podem se propagar como uma onda. A luz visível e as ondas de rádio são exemplos.', 'c = 1/√(μ₀ε₀)', 'No vácuo, a velocidade de propagação c depende da permeabilidade magnética μ₀ e da permissividade elétrica ε₀.'],
+      ['Teoria cinética dos gases', 'A distribuição de Maxwell descreve como as velocidades das partículas de um gás ideal em equilíbrio variam com a massa e a temperatura.', 'v<sub>rms</sub> = √(3k<sub>B</sub>T/m)', 'Na distribuição de Maxwell, vᵣₘₛ é a raiz da média dos quadrados dos módulos das velocidades. T é a temperatura absoluta, m é a massa da partícula e kᵦ é a constante de Boltzmann.']
     ],
     equations: [
       ['Leis de Gauss', '∇ · E⃗ = ρ/ε₀<br>∇ · B⃗ = 0', 'Cargas elétricas são fontes do campo elétrico. O fluxo magnético líquido por uma superfície fechada é zero.'],
@@ -77,9 +77,9 @@ const physicists = [
     pitch: 'Campos magnéticos girantes, motores e correntes de alta frequência.',
     intro: 'Tesla foi um inventor e engenheiro que desenvolveu motores de indução e sistemas polifásicos de corrente alternada. Em 1888, obteve patentes para motores que usavam correntes defasadas para produzir um campo magnético girante.',
     topics: [
-      ['Corrente alternada polifásica', 'Correntes alternadas com fases diferentes alimentam bobinas em posições distintas. Juntas, elas podem criar um campo magnético que gira.'],
-      ['Motor de indução', 'O campo que gira no estator induz correntes no rotor. A interação entre essas correntes e o campo produz o torque que faz o rotor girar.'],
-      ['Bobina de Tesla', 'Dois circuitos acoplados podem operar em ressonância para produzir tensões elevadas e oscilações de alta frequência.']
+      ['Corrente alternada polifásica', 'Correntes alternadas com fases diferentes alimentam bobinas em posições distintas. Juntas, elas podem criar um campo magnético que gira.', 'Δφ = 2π/N', 'Em um sistema equilibrado com N fases igualmente espaçadas, a defasagem Δφ entre fases consecutivas é dada em radianos. Em um sistema trifásico, ela vale 120°.'],
+      ['Motor de indução', 'O campo que gira no estator induz correntes no rotor. A interação entre essas correntes e o campo produz o torque que faz o rotor girar.', 'n<sub>s</sub> = 120 f/P', 'A velocidade do campo girante nₛ, em rotações por minuto, depende da frequência elétrica f em hertz e do número de polos P.'],
+      ['Bobina de Tesla', 'Dois circuitos acoplados podem operar em ressonância para produzir tensões elevadas e oscilações de alta frequência.', 'f₀ = 1/(2π√(LC))', 'A frequência de ressonância f₀ de um circuito LC ideal é determinada pela indutância L e pela capacitância C. A expressão ajuda a entender a sintonia das bobinas.']
     ],
     equations: [
       ['Velocidade síncrona', 'n<sub>s</sub> = 120 f/P', 'O campo magnético gira a nₛ rotações por minuto quando a alimentação tem frequência f em hertz e o motor tem P polos. Em operação como motor de indução, o rotor gira abaixo dessa velocidade.'],
@@ -95,9 +95,9 @@ const physicists = [
     pitch: 'Da mudança no fluxo magnético à geração de eletricidade.',
     intro: 'Faraday demonstrou a indução eletromagnética em 1831. Seus experimentos mostraram que uma mudança no fluxo magnético através de um circuito pode produzir uma tensão, princípio usado em geradores e transformadores.',
     topics: [
-      ['Indução eletromagnética', 'Ao mudar a corrente em uma bobina, Faraday observou uma resposta momentânea em outra bobina ligada ao mesmo núcleo de ferro.'],
-      ['Leis da eletrólise', 'Faraday relacionou a quantidade de matéria transformada em um eletrodo à carga elétrica que atravessa a solução.'],
-      ['Efeito Faraday', 'Em certos materiais transparentes, um campo magnético na direção de propagação da luz pode girar seu plano de polarização.']
+      ['Indução eletromagnética', 'Ao mudar a corrente em uma bobina, Faraday observou uma resposta momentânea em outra bobina ligada ao mesmo núcleo de ferro.', 'ℰ = −N dΦ<sub>B</sub>/dt', 'A tensão induzida ℰ depende da taxa de variação do fluxo magnético Φᵦ por espira, supondo o mesmo fluxo nas N espiras. O sinal indica a oposição à variação do fluxo.'],
+      ['Leis da eletrólise', 'Faraday relacionou a quantidade de matéria transformada em um eletrodo à carga elétrica que atravessa a solução.', 'm = MQ/(zF)', 'A massa depositada m é proporcional à carga Q quando toda a corrente contribui para a reação. M é a massa molar, z é o número de elétrons transferidos por íon e F é a constante de Faraday.'],
+      ['Efeito Faraday', 'Em certos materiais transparentes, um campo magnético na direção de propagação da luz pode girar seu plano de polarização.', 'θ = V B L', 'Para um campo uniforme B paralelo ao feixe, o ângulo de rotação θ cresce com a distância percorrida L. A constante de Verdet V depende do material e do comprimento de onda.']
     ],
     equations: [
       ['Lei de Faraday–Lenz', 'ℰ = −N dΦ<sub>B</sub>/dt', 'ℰ é a força eletromotriz induzida, N é o número de espiras e Φᵦ é o fluxo magnético por espira, quando todas têm o mesmo fluxo. O sinal negativo indica que o efeito da corrente induzida se opõe à variação do fluxo.'],

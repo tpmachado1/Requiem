@@ -309,3 +309,25 @@ input::placeholder { color: var(--muted); }
 }
 .contact .primary-button { margin-top: 1rem; }
 .footer a { color: var(--accent); }
+
+.principles-heading { margin-bottom: 1.25rem; }
+.principles-heading p { margin-top: .55rem; color: var(--muted); }
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+}
+.principle-card { display: flex; flex-direction: column; gap: .45rem; padding: .8rem; }
+.principle-card h2 { font-size: 1.05rem; overflow-wrap: anywhere; }
+.principle-card h2 a { text-underline-offset: .18em; }
+.principle-card h2 a:hover, .principle-card .principle-author { color: var(--accent); }
+.principle-card .principle-author { margin-top: auto; padding-top: .25rem; font-size: .85rem; }
+@media (max-width: 48rem) {
+  .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 34rem) {
+  .principles-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 60rem) {
+  :root[data-large="true"] .principles-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+}

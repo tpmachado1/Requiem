@@ -19,7 +19,8 @@ const icons = {
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
 const page = document.body.dataset.page;
 const current = physicists.find(person => person.id === page);
-const title = current?.name ?? (page === 'login' ? 'Área de acesso' : 'Visão geral');
+const sections = { index: 'Visão geral', login: 'Área de acesso', principios: 'Princípios' };
+const title = current?.name ?? sections[page];
 const portrait = person => `assets/${person.id}.webp`;
 const link = (id, label, glyph) => `<a href="${id}.html"${page === id ? ' aria-current="page"' : ''}>${icon(glyph)}<span>${label}</span></a>`;
 
@@ -36,6 +37,7 @@ function chrome(content) {
         ${link('index', 'Visão geral', 'home')}
         <p class="nav-label">CIENTISTAS</p>
         ${physicists.map(person => link(person.id, person.name, person.icon)).join('')}
+        ${link('principios', 'Princípios', 'book')}
       </nav>
       <div class="sidebar-bottom">${link('login', 'Área de acesso', 'user')}</div>
     </aside>
@@ -116,6 +118,24 @@ function home() {
     </section>`;
 }
 
+function principles() {
+  return `
+    <section aria-labelledby="principles-title">
+      <header class="principles-heading">
+        <h1 id="principles-title">Princípios de física</h1>
+        <p>Explore os conceitos do acervo e abra cada cartão para ler a explicação no perfil do cientista.</p>
+      </header>
+      <div class="principles-grid">
+        ${physicists.flatMap(person => person.topics.map(([name, text], i) => `
+          <article class="info-card principle-card">
+            <h2><a href="${person.id}.html#conceito-${i + 1}">${name}</a></h2>
+            <p>${text}</p>
+            <p class="principle-author">${person.name}</p>
+          </article>`)).join('')}
+      </div>
+    </section>`;
+}
+
 function profile(person) {
   return `
     <article>
@@ -159,7 +179,8 @@ function access() {
     </section>`;
 }
 
-document.querySelector('#app').innerHTML = chrome(current ? profile(current) : page === 'login' ? access() : home());
+const sectionViews = { index: home, login: access, principios: principles };
+document.querySelector('#app').innerHTML = chrome(current ? profile(current) : sectionViews[page]());
 
 const root = document.documentElement;
 const contrast = document.querySelector('#change-contrast');

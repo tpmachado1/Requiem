@@ -286,3 +286,25 @@ input::placeholder { color: var(--muted); }
   .topbar .toolbar { order: -1; margin-inline-start: auto; flex-wrap: wrap; justify-content: flex-end; }
   :root[data-large] .sidebar + .workspace .topbar .location { padding-inline-start: 0; }
 }
+
+.search-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .85rem; }
+.search-tabs [aria-selected="true"] {
+  color: var(--on-accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  font-weight: 700;
+}
+.contact { max-width: 42rem; }
+.contact h2 { margin-bottom: .55rem; }
+.contact textarea {
+  width: 100%;
+  padding: .65rem;
+  border-radius: .4rem;
+  border: 1px solid var(--control-line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.contact .primary-button { margin-top: 1rem; }
+.footer a { color: var(--accent); }

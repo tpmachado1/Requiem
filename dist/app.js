@@ -53,14 +53,20 @@ function chrome(content) {
         </div>
       </header>
       <main id="conteudo" class="content" tabindex="-1">${content}</main>
-      <footer class="footer"><span>REQUIEM <span aria-hidden="true">/</span> ARQUIVO DE FÍSICA</span><span>Acervo educacional</span></footer>
+      <footer class="footer"><span>REQUIEM <span aria-hidden="true">/</span> ARQUIVO DE FÍSICA</span><a href="index.html#contato">Contato</a></footer>
     </div>
     <dialog id="search-dialog" aria-labelledby="search-title">
       <div class="dialog-title"><h2 id="search-title">Pesquisar no arquivo</h2><button type="button" class="icon-button" id="close-search" aria-label="Fechar pesquisa">${icon('close')}</button></div>
       <label for="search-input" class="sr-only">Nome, conceito ou equação</label>
       <input id="search-input" type="search" placeholder="Nome, conceito ou equação" autocomplete="off">
+      <div class="search-tabs" role="tablist" aria-label="Tipo de resultado">
+        <button class="search-button" type="button" role="tab" id="search-people" aria-selected="true" aria-controls="search-panel">Físicos</button>
+        <button class="search-button" type="button" role="tab" id="search-topics" aria-selected="false" aria-controls="search-panel" tabindex="-1">Conceitos e equações</button>
+      </div>
+      <div id="search-panel" role="tabpanel" aria-labelledby="search-people">
       <p id="search-status" class="sr-only" role="status"></p>
       <ul class="search-results" id="search-results"></ul>
+      </div>
     </dialog>`;
 }
 
@@ -92,6 +98,21 @@ function home() {
           </a>
         </article>`).join('')}
       </div>
+    </section>
+    <section class="contact collection" id="contato" aria-labelledby="contact-title">
+      <div class="info-card">
+        <h2 id="contact-title">Contato</h2>
+        <p id="contact-help">Envie uma dúvida, sugestão ou correção. O formulário prepara a mensagem no seu aplicativo de e-mail, onde você poderá preencher o destinatário.</p>
+        <form id="contact-form" aria-describedby="contact-help">
+          <div class="fields">
+            <label>Nome <input name="name" autocomplete="name" maxlength="80" required></label>
+            <label>E-mail <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Assunto <input name="subject" maxlength="100" required></label>
+            <label>Mensagem <textarea name="message" rows="5" maxlength="1000" required></textarea></label>
+          </div>
+          <button class="primary-button" type="submit">Abrir no aplicativo de e-mail</button>
+        </form>
+      </div>
     </section>`;
 }
 
@@ -110,11 +131,11 @@ function profile(person) {
       </header>
       <section class="profile-section" aria-labelledby="topics-title">
         <h2 id="topics-title">Principais contribuições</h2>
-        <div class="topic-grid">${person.topics.map(([name, text]) => `<article class="info-card"><h3>${name}</h3><p>${text}</p></article>`).join('')}</div>
+        <div class="topic-grid">${person.topics.map(([name, text], i) => `<article id="conceito-${i + 1}" class="info-card"><h3>${name}</h3><p>${text}</p></article>`).join('')}</div>
       </section>
       <section class="profile-section" aria-labelledby="equations-title">
         <h2 id="equations-title">Equações em destaque</h2>
-        <div class="topic-grid equations">${person.equations.map(([name, formula, text]) => `<article class="info-card formula-card"><h3>${name}</h3><p class="formula">${formula}</p><p>${text}</p></article>`).join('')}</div>
+        <div class="topic-grid equations">${person.equations.map(([name, formula, text], i) => `<article id="equacao-${i + 1}" class="info-card formula-card"><h3>${name}</h3><p class="formula">${formula}</p><p>${text}</p></article>`).join('')}</div>
       </section>
       <section class="example info-card" aria-labelledby="example-title">
         <p class="eyebrow"><span></span> DA TEORIA À PRÁTICA</p>
@@ -210,14 +231,45 @@ const searchIndex = physicists.map(person => ({
   text: searchable([person.name, person.field, person.intro, person.topics.flat().join(' '),
     person.equations.flat().join(' '), person.example.join(' ')].join(' '))
 }));
+const tabs = [...search.querySelectorAll('[role="tab"]')];
+const topicsIndex = physicists.flatMap(person => [
+  ...person.topics.map(([name, text], i) => ({
+    person, name, target: `#conceito-${i + 1}`, text: searchable(`${person.name} ${name} ${text}`)
+  })),
+  ...person.equations.map(([name, formula, text], i) => ({
+    person, name, target: `#equacao-${i + 1}`,
+    text: searchable(`${person.name} ${name} ${formula.replace(/<[^>]+>/g, '')} ${text}`)
+  }))
+]);
+let activeTab = 0;
+function selectSearchTab(index) {
+  activeTab = index;
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('aria-selected', String(i === index));
+    tab.tabIndex = i === index ? 0 : -1;
+  });
+  search.querySelector('#search-panel').setAttribute('aria-labelledby', tabs[index].id);
+  updateResults();
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectSearchTab(i));
+  tab.addEventListener('keydown', event => {
+    const destinations = { ArrowLeft: 1 - i, ArrowRight: 1 - i, Home: 0, End: 1 };
+    const target = destinations[event.key];
+    if (typeof target !== 'number') return;
+    event.preventDefault();
+    selectSearchTab(target);
+    tabs[target].focus();
+  });
+});
 function updateResults() {
   const terms = searchable(searchInput.value).trim().split(/\s+/).filter(Boolean);
-  const results = searchIndex.filter(entry => terms.every(term => entry.text.includes(term)));
-  searchResults.innerHTML = results.map(({ person }) =>
-    `<li><a href="${person.id}.html">${icon(person.icon)}<span><strong>${person.name}</strong><small>${person.field}</small></span></a></li>`).join('');
+  const results = (activeTab === 0 ? searchIndex : topicsIndex).filter(entry => terms.every(term => entry.text.includes(term)));
+  searchResults.innerHTML = results.map(({ person, name, target = '' }) =>
+    `<li><a href="${person.id}.html${target}">${icon(person.icon)}<span><strong>${name ?? person.name}</strong><small>${name ? person.name : person.field}</small></span></a></li>`).join('');
   const status = results.length === 1 ? '1 resultado' : `${results.length} resultados`;
   document.querySelector('#search-status').textContent = status;
-  if (results.length === 0) searchResults.innerHTML = '<li class="empty-result">Nenhum perfil encontrado.</li>';
+  if (results.length === 0) searchResults.innerHTML = '<li class="empty-result">Nenhum resultado encontrado.</li>';
 }
 function openSearch() {
   if (overlayMenu) toggleMenu(false);
@@ -229,6 +281,9 @@ function openSearch() {
 document.querySelector('#open-search').addEventListener('click', openSearch);
 document.querySelector('#close-search').addEventListener('click', () => search.close());
 searchInput.addEventListener('input', updateResults);
+searchResults.addEventListener('click', event => {
+  if (event.target.closest('a')) search.close();
+});
 searchInput.addEventListener('keydown', event => {
   if (event.key === 'Enter') searchResults.querySelector('a')?.click();
 });
@@ -242,6 +297,15 @@ document.addEventListener('keydown', event => {
     event.preventDefault();
     openSearch();
   }
+});
+
+const contactForm = document.querySelector('#contact-form');
+contactForm?.addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = new FormData(contactForm);
+  const subject = encodeURIComponent(fields.get('subject').trim());
+  const body = encodeURIComponent(`${fields.get('message').trim()}\r\n\r\n${fields.get('name').trim()}\r\n${fields.get('email').trim()}`);
+  window.location.href = `mailto:?subject=${subject}&body=${body}`;
 });
 
 if (page === 'index') {
@@ -391,4 +455,8 @@ if (page === 'login') {
   const signedIn = session();
   if (signedIn && readAccount(signedIn)) showProfile(signedIn);
   else showForm('login', false);
+}
+
+if (location.hash.length > 1) {
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
